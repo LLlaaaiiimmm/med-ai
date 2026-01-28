@@ -1,242 +1,264 @@
-# Risk Monitor
+# Med-AI: Risk Monitor
 
-A comprehensive mobile application for lounge bar and hookah lounge owners to track key risks and receive alerts to prevent issues.
+A comprehensive risk monitoring platform for lounge bar and hookah lounge owners to track regulatory, financial, and operational risks with real-time alerts and insights.
 
-## Features
+## 🏗️ Project Structure
 
-### Authentication
-- User registration and login
-- Password recovery
-- JWT token authentication with refresh token support
-- Secure token storage
+This is a monorepo containing both the mobile application and backend API for the Risk Monitor platform.
 
-### Dashboard
-- Overview of all establishments
-- Summary of active alerts and pending actions
-- Quick access to establishment details
+```
+med-ai/
+├── backend/           # FastAPI backend service
+├── mobile/            # Flutter mobile application
+└── docs/              # Documentation
+```
 
-### Establishments Management
-- Add, edit, and delete establishments
-- Track licenses and other documentation
-- View active risks and pending actions per establishment
+## 📱 Mobile Application
 
-### Alerts & Risks
-- Real-time alerts for various risk categories:
-  - Regulatory risks
-  - Financial risks
-  - Supply chain issues
-  - Reputation risks
-  - License issues
-- Alert filtering and sorting
-- Detailed alert information with recommended actions
+Cross-platform mobile app built with Flutter for iOS and Android devices.
 
-### Actions
-- Track recommended actions to mitigate risks
-- Mark actions as completed
-- View action history and deadlines
-- Priority-based action management
+### Features
+- User authentication and profile management
+- Establishment management system
+- Real-time risk alerts and notifications
+- Subscription management
+- Multi-language support (Russian/English)
+- Push notifications via Firebase
+- Dark/light theme support
 
-### Subscription Management
-- Monthly and yearly subscription plans
-- Payment method integration (Card, Apple Pay, Google Pay)
-- Payment history tracking
-- Subscription renewal
-
-### Settings
-- Language selection (Russian/English)
-- Dark/Light/System theme
-- Push notification management
-- Profile management
-
-## Tech Stack
-
+### Tech Stack
 - **Framework**: Flutter (Dart)
 - **State Management**: GetX
 - **HTTP Client**: Dio
 - **Storage**: Flutter Secure Storage, SharedPreferences
 - **Push Notifications**: Firebase Cloud Messaging
-- **Localization**: flutter_localizations
 
-## Project Structure
+### Getting Started
 
-```
-lib/
-├── config/
-│   └── routes.dart                 # App routes configuration
-├── core/
-│   ├── constants/
-│   │   ├── app_constants.dart      # App-wide constants
-│   │   └── app_colors.dart         # Color definitions
-│   ├── theme/
-│   │   └── app_theme.dart          # Light and dark themes
-│   └── utils/                      # Utility functions
-├── data/
-│   ├── models/                      # Data models
-│   │   ├── user.dart
-│   │   ├── establishment.dart
-│   │   ├── alert.dart
-│   │   └── subscription.dart
-│   ├── repositories/               # Data repositories
-│   │   ├── auth_repository.dart
-│   │   ├── establishment_repository.dart
-│   │   ├── alert_repository.dart
-│   │   └── subscription_repository.dart
-│   └── services/                    # External services
-│       ├── api_service.dart
-│       └── storage_service.dart
-├── presentation/
-│   ├── controllers/                # GetX controllers
-│   │   ├── auth_controller.dart
-│   │   ├── establishment_controller.dart
-│   │   ├── alert_controller.dart
-│   │   ├── subscription_controller.dart
-│   │   └── settings_controller.dart
-│   ├── screens/                     # UI screens
-│   │   ├── auth/
-│   │   ├── dashboard/
-│   │   ├── establishment/
-│   │   ├── alerts/
-│   │   ├── profile/
-│   │   └── subscription/
-│   └── widgets/                     # Reusable widgets
-├── l10n/
-│   └── app_localizations.dart      # Localization strings
-└── main.dart                        # App entry point
-```
+1. **Prerequisites**
+   - Flutter SDK (3.x+)
+   - Dart SDK
+   - Android Studio or Xcode
+   - Git
 
-## Getting Started
+2. **Setup**
+   ```bash
+   cd med-ai/mobile
+   flutter pub get
+   ```
 
-### Prerequisites
+3. **Configure Firebase**
+   - Add `google-services.json` for Android
+   - Add `GoogleService-Info.plist` for iOS
+   - See [Firebase Setup Guide](docs/FIREBASE_SETUP.md)
 
-- Flutter SDK (>=3.0.0)
-- Dart SDK
-- Android Studio / Xcode
-- Firebase project setup
+4. **Run**
+   ```bash
+   flutter run
+   ```
 
-### Installation
+5. **Build**
+   ```bash
+   # Android
+   flutter build apk --release
+   
+   # iOS
+   flutter build ios --release
+   cd ios && pod install && cd ..
+   ```
 
-1. Clone the repository:
+## 🔧 Backend API
+
+RESTful API built with Python and FastAPI, providing authentication, data management, and business logic.
+
+### Features
+- JWT authentication with token refresh
+- User and subscription management
+- Establishment and alert management
+- action tracking system
+- PostgreSQL database
+- RESTful API design
+
+### Tech Stack
+- **Framework**: FastAPI (Python 3.x)
+- **Database**: PostgreSQL with SQLAlchemy ORM
+- **Authentication**: JWT tokens
+- **Migrations**: Alembic
+- **Password Hashing**: bcrypt
+
+### Getting Started
+
+1. **Prerequisites**
+   - Python 3.8+
+   - PostgreSQL 12+
+   - pip package manager
+
+2. **Setup**
+   ```bash
+   cd med-ai/backend
+   
+   # Create virtual environment
+   python -m venv venv
+   source venv/bin/activate  # Windows: venv\Scripts\activate
+   
+   # Install dependencies
+   pip install -r requirements.txt
+   
+   # Configure environment
+   cp .env.example .env
+   # Edit .env with your database credentials
+   ```
+
+3. **Database Setup**
+   ```bash
+   # Create database tables
+   python main.py
+   
+   # Or use Alembic migrations
+   alembic revision --autogenerate -m "Initial migration"
+   alembic upgrade head
+   ```
+
+4. **Run Development Server**
+   ```bash
+   uvicorn main:app --reload
+   ```
+
+5. **API Documentation**
+   - Swagger UI: http://localhost:8000/docs
+   - ReDoc: http://localhost:8000/redoc
+
+### Configuration
+
+Create a `.env` file in the backend directory:
+
 ```bash
-git clone <repository-url>
-cd risk_monitor
+DATABASE_URL=postgresql://user:password@localhost:5432/riskmonitor
+SECRET_KEY=your-secret-key-here-at-least-32-characters-long
+JWT_SECRET=your-jwt-secret-here-at-least-32-characters-long
+CORS_ORIGINS=http://localhost:3000
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+REFRESH_TOKEN_EXPIRE_MINUTES=1440
 ```
 
-2. Install dependencies:
+## 📚 Documentation
+
+- [API Documentation](docs/API.md) - Complete API endpoint reference
+- [Architecture Overview](docs/ARCHITECTURE.md) - System architecture and design decisions
+- [Setup Guide](docs/SETUP.md) - Detailed setup instructions for both backend and mobile
+- [Firebase Setup](docs/FIREBASE_SETUP.md) - Mobile notifications configuration
+
+## 🔑 Key Features
+
+### Risk Categories
+- Regulatory (licenses, permits, inspections)
+- Financial (payments, taxes, reporting)
+- Supply (inventory, vendors)
+- Reputation (reviews, compliance)
+- License Management
+
+### Alert System
+- Real-time notifications
+- Priority levels (high, medium, low)
+- Status tracking (active, completed, closed)
+- Action items and deadlines
+- Comment system
+
+### Subscription Management
+- Multiple pricing tiers
+- Payment history tracking
+- Subscription renewal system
+- Grace period handling
+
+## 🛠️ Development
+
+### Running Tests
+
+**Mobile Tests:**
 ```bash
-flutter pub get
-```
-
-3. Set up Firebase:
-   - Create a Firebase project at console.firebase.google.com
-   - Add Android and iOS apps
-   - Download `google-services.json` for Android and place it in `android/app/`
-   - Download `GoogleService-Info.plist` for iOS and place it in `ios/Runner/`
-
-4. Run the app:
-```bash
-flutter run
-```
-
-### API Configuration
-
-Update the API base URL in `lib/core/constants/app_constants.dart`:
-
-```dart
-static const String apiBaseUrl = 'https://your-api-domain.com/api/v1';
-```
-
-### Build
-
-**Debug Build:**
-```bash
-flutter run --debug
-```
-
-**Release Build (Android):**
-```bash
-flutter build apk --release
-flutter build appbundle --release
-```
-
-**Release Build (iOS):**
-```bash
-flutter build ios --release
-```
-
-## Testing
-
-Run unit tests:
-```bash
-flutter test test/unit/
-```
-
-Run widget tests:
-```bash
-flutter test test/widget/
-```
-
-Run integration tests:
-```bash
-flutter test integration_test/
-```
-
-Run all tests:
-```bash
+cd med-ai/mobile
 flutter test
 ```
 
-## API Endpoints
+**Backend Tests:**
+```bash
+cd med-ai/backend
+pytest
+```
 
-### Authentication
-- `POST /auth/login` - User login
-- `POST /auth/register` - User registration
-- `POST /auth/forgot-password` - Request password reset
-- `POST /auth/reset-password` - Reset password
-- `POST /auth/logout` - User logout
+### Code Quality
 
-### Establishments
-- `GET /establishments` - Get all establishments
-- `GET /establishments/:id` - Get establishment details
-- `POST /establishments` - Create establishment
-- `PUT /establishments/:id` - Update establishment
-- `DELETE /establishments/:id` - Delete establishment
+**Mobile:**
+```bash
+flutter analyze
+flutter format .
+```
 
-### Alerts
-- `GET /alerts/:establishment_id` - Get alerts for establishment
-- `GET /alerts/details/:id` - Get alert details
-- `PUT /alerts/:id/read` - Mark alert as read
-- `PUT /alerts/:id/status` - Update alert status
-- `POST /alerts/:id/comments` - Add comment to alert
+**Backend:**
+```bash
+black .
+flake8 .
+mypy .
+```
 
-### Actions
-- `GET /actions/:alert_id` - Get actions for alert
-- `PUT /actions/:id/status` - Update action status
+## 🚀 Deployment
 
-### Subscription
-- `GET /subscriptions/:user_id` - Get subscription info
-- `POST /subscriptions` - Create subscription
-- `POST /subscriptions/:id/renew` - Renew subscription
-- `GET /subscriptions/:user_id/payments` - Get payment history
+### Backend Deployment
 
-## Localization
+1. **Environment Setup**
+   ```bash
+   export DATABASE_URL="..."
+   export SECRET_KEY="..."
+   export JWT_SECRET="..."
+   ```
 
-The app supports Russian (primary) and English languages. To add a new language:
+2. **Production Server**
+   ```bash
+   gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+   ```
 
-1. Add translation strings to `lib/l10n/app_localizations.dart`
-2. Update the `supportedLocales` list in `lib/main.dart`
+3. **Docker**
+   ```bash
+   docker build -t med-ai-backend med-ai/backend
+   docker run -p 8000:8000 --env-file .env med-ai-backend
+   ```
 
-## Contributing
+### Mobile Deployment
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+1. **Android:**
+   ```bash
+   flutter build apk --release --obfuscate --split-debug-info=symbols
+   ```
 
-## License
+2. **iOS:**
+   ```bash
+   flutter build ios --release
+   ```
 
-This project is proprietary software. All rights reserved.
+## 📊 API Base URL
 
-## Support
+Production: `https://api.riskmonitor.com/api/v1`
 
-For support, email support@riskmonitor.com or contact through the app's support section.
+Development: `http://localhost:8000/api/v1`
+
+## 🤝 Contributing
+
+1. Follow the existing code style and patterns
+2. Write tests for new features
+3. Update documentation
+4. Submit pull requests to main branch
+
+## 📄 License
+
+MIT License - see LICENSE file for details
+
+## 🔗 Links
+
+- **Repository**: https://github.com/your-org/med-ai
+- **Issues**: https://github.com/your-org/med-ai/issues
+- **Documentation**: https://docs.riskmonitor.com
+- **Support**: support@riskmonitor.com
+
+---
+
+Built with ❤️ for lounge bar and hookah lounge owners
